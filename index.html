@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Hello, World!</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+      <h1 class="title">Hello World! </h1>
+      <p id="currentTime"></p>
+      <script src="script.js"></script>
+  </body>
+</html><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-lang-key="appName">تحديات وامي الدراسية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* التنسيقات الأساسية للجسم والوضع المظلم */
+        body {
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .dark-mode body {
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+        .dark-mode .section {
+            background-color: #2d3748;
+        }
+        .dark-mode .bg-white {
+            background-color: #4a5568;
+        }
+        .dark-mode .text-[#4A5568] {
+            color: #e2e8f0;
+        }
+        .dark-mode .modal-content {
+            background-color: #2d3748;
+        }
+        .dark-mode input, .dark-mode select, .dark-mode textarea {
+            background-color: #4a5568;
+            color: #e2e8f0;
+            border-color: #6c7d91;
+        }
+        body { direction: rtl; text-align: right; }
+        
+        /* تنسيقات الأقسام الرئيسية */
+        .section {
+            min-height: 100vh;
+            padding-top: 6rem;
+            padding-bottom: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .chapter-button {
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .chapter-button.completed {
+            background-color: #B9FBC0;
+            color: #1a202c;
+        }
+        .chapter-button:not(.completed) {
+            background-color: #E2E8F0;
+            color: #4A5568;
+        }
+        .part-button {
+            transition: background-color 0.3s, color 0.3s;
+            background-color: #E2E8F0;
+            color: #4A5568;
+        }
+        .part-button.completed {
+            background-color: #B9FBC0;
+            color: #1a202c;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 20px;
+            border-radius: 8px;
+            width: 80%;
+            max-width: 500px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: relative;
+            text-align: right;
+        }
+        .close-button {
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            float: left;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .lang-switcher {
+            display: flex;
+            align-items: center;
+        }
+        .lang-switcher select {
+            background-color: #7B9E89;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            outline: none;
+            margin-left: 10px;
+        }
+        .lang-switcher select:hover {
+            background-color: #6a8d7a;
+        }
+        .text-center-desktop {
+            text-align: center;
+        }
+    </style>
+</head>
+<body lang="ar" dir="rtl">
+    <header class="bg-[#FDFBF7]/80 backdrop-blur-sm shadow-md fixed top-0 left-0 right-0 z-50">
+        <div class="container mx-auto px-6 py-3 flex justify-end items-center">
+            <div class="lang-switcher">
+                <button id="theme-toggle" class="p-2 rounded-full bg-[#7B9E89] hover:bg-[#6a8d7a] text-white">
+                    <svg id="moon-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    <svg id="sun-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                </button>
+                <select id="lang-select" class="ml-2">
+                    <option value="ar">العربية</option>
+                    <option value="en">English</option>
+                    <option value="tr">Türkçe</option>
+                    <option value="fr">Français</option>
+                    <option value="bs">Bosanski</option>
+                    <option value="bn">বাংলা</option>
+                    <option value="ms">Bahasa Melayu</option>
+                    <option value="th">ไทย</option>
+                    <option value="sq">Shqip</option>
+                    <option value="ky">Кыргызча</option>
+                    <option value="sw">Kiswahili</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="study-challenges" class="section bg-[#F4F1EA] flex items-center justify-center">
+            <div class="container mx-auto px-6 py-12 text-center max-w-4xl">
+                <h2 class="text-4xl font-bold mb-8 text-[#4A5568]" data-lang-key="yourStudyChallenges">تحدياتك الدراسية</h2>
+                <p class="max-w-3xl mx-auto text-lg text-gray-700 mb-8" data-lang-key="welcomeMessage">
+                    أهلاً بك صديقي الطالب! هنا يمكنك تنظيم موادك الدراسية، تقسيمها إلى فصول، ومراقبة تقدمك بسهولة. ابدأ بإضافة مادة لتنظيم رحلتك الأكاديمية!
+                </p>
+
+                <div class="bg-white p-8 rounded-lg shadow-xl mb-12">
+                    <h3 class="text-2xl font-bold mb-6 text-[#4A5568]" data-lang-key="addNewCourse">أضف مادة دراسية جديدة</h3>
+                    <form id="add-course-form" class="space-y-6">
+                        <div>
+                            <label for="course-name" class="block text-gray-700 text-sm font-bold mb-2" data-lang-key="courseNameLabel">اسم المادة:</label>
+                            <input type="text" id="course-name" class="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:ring-2 focus:ring-[#7B9E89]" data-lang-key="courseNamePlaceholder" placeholder="مثال: أساسيات البرمجة" required>
+                        </div>
+                        <div>
+                            <label for="num-chapters" class="block text-gray-700 text-sm font-bold mb-2" data-lang-key="numChaptersLabel">عدد الفصول:</label>
+                            <input type="number" id="num-chapters" class="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:ring-2 focus:ring-[#7B9E89]" min="1" value="1" required>
+                        </div>
+                        <div>
+                            <label for="academic-term" class="block text-gray-700 text-sm font-bold mb-2" data-lang-key="academicTermLabel">الفصل الدراسي:</label>
+                            <select id="academic-term" class="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:ring-2 focus:ring-[#7B9E89]">
+                                <option value="الأول" data-lang-key="term1">الفصل الأول</option>
+                                <option value="الثاني" data-lang-key="term2">الفصل الثاني</option>
+                                <option value="الصيفي" data-lang-key="termSummer">الفصل الصيفي</option>
+                                <option value="أخرى" data-lang-key="termOther">أخرى</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="target-grade" class="block text-gray-700 text-sm font-bold mb-2" data-lang-key="targetGradeLabel">التقدير المستهدف:</label>
+                            <select id="target-grade" class="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:ring-2 focus:ring-[#7B9E89]">
+                                <option value="A+">A+</option>
+                                <option value="A">A</option>
+                                <option value="B+">B+</option>
+                                <option value="B">B</option>
+                                <option value="C+">C+</option>
+                                <option value="C">C</option>
+                                <option value="D+">D+</option>
+                                <option value="D">D</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="start-date" class="block text-gray-700 text-sm font-bold mb-2" data-lang-key="startDateLabel">تاريخ بدء الدراسة (اختياري):</label>
+                            <input type="date" id="start-date" class="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:ring-2 focus:ring-[#7B9E89]">
+                        </div>
+                        <div>
+                            <label for="end-date" class="block text-gray-700 text-sm font-bold mb-2" data-lang-key="endDateLabel">تاريخ انتهاء الدراسة (اختياري):</label>
+                            <input type="date" id="end-date" class="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:ring-2 focus:ring-[#7B9E89]">
+                        </div>
+                        <button type="submit" class="bg-[#7B9E89] hover:bg-[#6a8d7a] text-white font-bold py-3 px-6 rounded-lg focus:outline-none focus:shadow-outline transition-colors duration-300 w-full" data-lang-key="addCourseButton">
+                            أضف المادة
+                        </button>
+                    </form>
+                </div>
+
+                <div id="academic-terms-display" class="w-full">
+                    <p id="no-academic-terms-message" class="text-center text-gray-600 text-lg" data-lang-key="noCoursesYet">
+                        لا توجد فصول دراسية أو مواد مضافة حتى الآن.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="chapterDetailModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" id="closeChapterDetailModal">&times;</span>
+            <h3 class="text-xl font-bold mb-4">
+                <span data-lang-key="chapterDetailsTitle">تفاصيل الفصل</span>
+                <span id="detailModalChapterNumber"></span>
+                <span data-lang-key="ofCourse">من مادة</span>
+                <span id="detailModalCourseName"></span>
+            </h3>
+            <div class="mb-6">
+                <h4 class="text-lg font-semibold mb-2" data-lang-key="chapterPartsLabel">أجزاء الفصل:</h4>
+                <div id="chapterPartsContainer" class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4"></div>
+                <div class="flex items-center gap-2">
+                    <label for="num-parts-select" class="text-sm text-gray-700" data-lang-key="numPartsLabel">عدد الأجزاء:</label>
+                    <select id="num-parts-select" class="shadow appearance-none border rounded py-1 px-2 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                    </select>
+                    <button id="updatePartsButton" class="bg-[#7B9E89] hover:bg-[#6a8d7a] text-white text-sm font-bold py-1 px-3 rounded transition-colors duration-300" data-lang-key="updatePartsButton">تحديث</button>
+                </div>
+            </div>
+            <div class="mb-6">
+                <h4 class="text-lg font-semibold mb-2" data-lang-key="partNotesLabel">ملاحظات الجزء الحالي:</h4>
+                <textarea id="partNotesTextarea" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:ring-2 focus:ring-[#7B9E89]" rows="4" data-lang-key="notesPlaceholder" placeholder="اكتب ملاحظاتك هنا..."></textarea>
+                <button id="savePartNotesButton" class="bg-[#7B9E89] hover:bg-[#6a8d7a] text-white text-sm font-bold py-2 px-4 rounded transition-colors duration-300 mt-2" data-lang-key="saveNotesButton">حفظ الملاحظات</button>
+            </div>
+            <p class="text-xs text-gray-500 italic mt-4" data-lang-key="notesSwitchTip">تظهر الملاحظات هنا للجزء المحدد من الفصل. انقر على أزرار الأجزاء لتبديل الملاحظات.</p>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const addCourseForm = document.getElementById('add-course-form');
+            const courseNameInput = document.getElementById('course-name');
+            const numChaptersInput = document.getElementById('num-chapters');
+            const academicTermInput = document.getElementById('academic-term');
+            const targetGradeInput = document.getElementById('target-grade');
+            const startDateInput = document.getElementById('start-date');
+            const endDateInput = document.getElementById('end-date');
+            const academicTermsDisplay = document.getElementById('academic-terms-display');
+            const noAcademicTermsMessage = document.getElementById('no-academic-terms-message');
+        
+            const chapterDetailModal = document.getElementById('chapterDetailModal');
+            const closeChapterDetailModalBtn = document.getElementById('closeChapterDetailModal');
+            const detailModalChapterNumber = document.getElementById('detailModalChapterNumber');
+            const detailModalCourseName = document.getElementById('detailModalCourseName');
+            const chapterPartsContainer = document.getElementById('chapterPartsContainer');
+            const numPartsSelect = document.getElementById('num-parts-select');
+            const updatePartsButton = document.getElementById('updatePartsButton');
+            const partNotesTextarea = document.getElementById('partNotesTextarea');
+            const savePartNotesButton = document.getElementById('savePartNotesButton');
+            const langSelect = document.getElementById('lang-select');
+        
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const moonIcon = document.getElementById('moon-icon');
+            const sunIcon = document.getElementById('sun-icon');
+            
+            let currentCourseId = null;
+            let currentChapterIndex = null;
+            let currentPartIndex = 0;
+            const MAX_PARTS_PER_CHAPTER = 4;
+            
+            // Translations for the UI
+            const translations = {
+                ar: {
+                    appName: 'تحديات وامي الدراسية',
+                    wamyFullTitle: 'الندوة العالمية للشباب الإسلامي',
+                    yourStudyChallenges: 'تحدياتك الدراسية',
+                    welcomeMessage: 'أهلاً بك صديقي الطالب! هنا يمكنك تنظيم موادك الدراسية، تقسيمها إلى فصول، ومراقبة تقدمك بسهولة. ابدأ بإضافة مادة لتنظيم رحلتك الأكاديمية!',
+                    addNewCourse: 'أضف مادة دراسية جديدة',
+                    courseNameLabel: 'اسم المادة:',
+                    courseNamePlaceholder: 'مثال: أساسيات البرمجة',
+                    numChaptersLabel: 'عدد الفصول:',
+                    academicTermLabel: 'الفصل الدراسي:',
+                    term1: 'الفصل الأول',
+                    term2: 'الفصل الثاني',
+                    termSummer: 'الفصل الصيفي',
+                    termOther: 'أخرى',
+                    targetGradeLabel: 'التقدير المستهدف:',
+                    startDateLabel: 'تاريخ بدء الدراسة (اختياري):',
+                    endDateLabel: 'تاريخ انتهاء الدراسة (اختياري):',
+                    addCourseButton: 'أضف المادة',
+                    noCoursesYet: 'لا توجد فصول دراسية أو مواد مضافة حتى الآن.',
+                    termSectionTitle: 'الفصل الدراسي: ',
+                    overallTermProgress: 'تقدم الفصل الإجمالي:',
+                    completedFromTotal: 'أكملت {completed} من {total} جزء',
+                    percentCompleted: '{percent}% مكتمل',
+                    targetGradeDisplay: 'التقدير المستهدف: ',
+                    startDateDisplay: 'تاريخ البدء: ',
+                    estimatedEndDateDisplay: 'الانتهاء المتوقع: ',
+                    chapterPrefix: 'فصل ',
+                    completedChaptersDisplay: 'أكملت {completed} من {total} جزء ({percent}%)',
+                    deleteConfirmation: 'هل أنت متأكد أنك تريد حذف هذه المادة وتقدمها؟',
+                    addCourseError: 'الرجاء إدخال اسم المادة وعدد الفصول بشكل صحيح.',
+                    duplicateCourseError: 'هذه المادة موجودة بالفعل في قائمتك. يرجى اختيار اسم مختلف أو تعديل المادة الموجودة.',
+                    chapterDetailsTitle: 'تفاصيل الفصل',
+                    ofCourse: 'من مادة',
+                    chapterPartsLabel: 'أجزاء الفصل:',
+                    numPartsLabel: 'عدد الأجزاء:',
+                    partPrefix: 'جزء ',
+                    part1: '1', part2: '2', part3: '3', part4: '4',
+                    updatePartsButton: 'تحديث',
+                    partNotesLabel: 'ملاحظات الجزء الحالي:',
+                    notesPlaceholder: 'اكتب ملاحظاتك هنا...',
+                    saveNotesButton: 'حفظ الملاحظات',
+                    notesSwitchTip: 'تظهر الملاحظات هنا للجزء المحدد من الفصل. انقر على أزرار الأجزاء لتبديل الملاحظات.',
+                    tip0: 'ابدأ بقوة! اختر فصلاً واحداً وركز عليه. الخطوة الأولى هي الأهم. 🚀',
+                    tip25: 'استمر في التقدم! تذكر أن كل فصل يضيف إلى معرفتك ويقربك من هدفك. 💡',
+                    tip50: 'نصف الطريق! أحسنت! خذ استراحة قصيرة وكافئ نفسك على ما أنجزته. ☕',
+                    tip75: 'قريب من النهاية! أنت على وشك الإنجاز. قم بمراجعة سريعة لما تعلمته حتى الآن لترسيخ المعلومات. 📚',
+                    tip100: 'أنت على وشك الانتهاء! ركز على الفصول الأخيرة ولا تستسلم. النجاح قاب قوسين أو أدنى! 💪',
+                    tipCompleted: 'تهانينا! لقد أتممت هذه المادة بالكامل بنجاح! حان وقت المراجعة النهائية أو الانتقال إلى مادة جديدة. 🎉',
+                    deletePartsConfirmation: 'هل أنت متأكد أنك تريد حذف {count} جزء (أجزاء) من هذا الفصل؟ ستفقد أي ملاحظات أو تقدم مرتبط بهذه الأجزاء.',
+                },
+                en: {
+                    appName: 'WAMY Study Challenges',
+                    wamyFullTitle: 'World Assembly of Muslim Youth',
+                    yourStudyChallenges: 'Your Study Challenges',
+                    welcomeMessage: 'Welcome, university student! Here you can organize your courses, divide them into chapters, and easily monitor your progress. Start by adding a course to organize your academic journey!',
+                    addNewCourse: 'Add New Course',
+                    courseNameLabel: 'Course Name:',
+                    courseNamePlaceholder: 'Example: Programming Fundamentals',
+                    numChaptersLabel: 'Number of Chapters:',
+                    academicTermLabel: 'Academic Term:',
+                    term1: 'First Term',
+                    term2: 'Second Term',
+                    termSummer: 'Summer Term',
+                    termOther: 'Other',
+                    targetGradeLabel: 'Target Grade:',
+                    startDateLabel: 'Study Start Date (Optional):',
+                    endDateLabel: 'Study End Date (Optional):',
+                    addCourseButton: 'Add Course',
+                    noCoursesYet: 'No academic terms or courses added yet.',
+                    termSectionTitle: 'Academic Term: ',
+                    overallTermProgress: 'Overall Term Progress:',
+                    completedFromTotal: 'Completed {completed} of {total} parts',
+                    percentCompleted: '{percent}% completed',
+                    targetGradeDisplay: 'Target Grade: ',
+                    startDateDisplay: 'Start Date: ',
+                    estimatedEndDateDisplay: 'Estimated End: ',
+                    chapterPrefix: 'Chapter ',
+                    completedChaptersDisplay: 'Completed {completed} of {total} parts ({percent}%)',
+                    deleteConfirmation: 'Are you sure you want to delete this course and its progress?',
+                    addCourseError: 'Please enter a valid course name and number of chapters.',
+                    duplicateCourseError: 'This course already exists in your list. Please choose a different name or edit the existing course.',
+                    chapterDetailsTitle: 'Chapter Details',
+                    ofCourse: 'of course',
+                    chapterPartsLabel: 'Chapter Parts:',
+                    numPartsLabel: 'Number of Parts:',
+                    partPrefix: 'Part ',
+                    part1: '1', part2: '2', part3: '3', part4: '4',
+                    updatePartsButton: 'Update',
+                    partNotesLabel: 'Current Part Notes:',
+                    notesPlaceholder: 'Write your notes here...',
+                    saveNotesButton: 'Save Notes',
+                    notesSwitchTip: 'Notes for the selected chapter part appear here. Click the part buttons to switch notes.',
+                    tip0: 'Start strong! Choose one chapter and focus on it. The first step is the most important. 🚀',
+                    tip25: 'Keep moving forward! Remember that every chapter adds to your knowledge and brings you closer to your goal. 💡',
+                    tip50: 'Halfway there! Great job! Take a short break and reward yourself for your progress. ☕',
+                    tip75: 'Close to the finish line! You are almost there. Do a quick review of what you have learned so far to solidify the information. 📚',
+                    tip100: 'You are almost done! Focus on the last few chapters and don\'t give up. Success is within reach! 💪',
+                    tipCompleted: 'Congratulations! You have successfully completed this course! Now it\'s time for a final review or to move on to a new course. 🎉',
+                    deletePartsConfirmation: 'Are you sure you want to delete {count} part(s) from this chapter? You will lose any notes or progress associated with these parts.',
+                },
+                tr: {
+                    appName: 'WAMY Çalışma Yarışmaları',
+                    wamyFullTitle: 'Dünya Müslüman Gençlik Birliği',
+                    yourStudyChallenges: 'Çalışma Yarışmalarınız',
+                    welcomeMessage: 'Hoş geldin üniversite öğrencisi! Burada derslerinizi düzenleyebilir, bölümlere ayırabilir ve ilerlemenizi kolayca takip edebilirsiniz. Akademik yolculuğunuzu düzenlemek için bir ders ekleyerek başlayın!',
+                    addNewCourse: 'Yeni Ders Ekle',
+                    courseNameLabel: 'Ders Adı:',
+                    courseNamePlaceholder: 'Örnek: Programlamaya Giriş',
+                    numChaptersLabel: 'Bölüm Sayısı:',
+                    academicTermLabel: 'Akademik Dönem:',
+                    term1: 'Birinci Dönem',
+                    term2: 'İkinci Dönem',
+                    termSummer: 'Yaz Dönemi',
+                    termOther: 'Diğer',
+                    targetGradeLabel: 'Hedef Not:',
+                    startDateLabel: 'Çalışma Başlangıç Tarihi (İsteğe bağlı):',
+                    endDateLabel: 'Çalışma Bitiş Tarihi (İsteğe bağlı):',
+                    addCourseButton: 'Ders Ekle',
+                    noCoursesYet: 'Henüz eklenmiş akademik dönem veya ders bulunmamaktadır.',
+                    termSectionTitle: 'Akademiik Dönem: ',
+                    overallTermProgress: 'Genel Dönem İlerlemesi:',
+                    completedFromTotal: '{total} bölümden {completed} tamamlandı',
+                    percentCompleted: '%{percent} tamamlandı',
+                    targetGradeDisplay: 'Hedef Not: ',
+                    startDateDisplay: 'Başlangıç Tarihi: ',
+                    estimatedEndDateDisplay: 'Tahmini Bitiş: ',
+                    chapterPrefix: 'Bölüm ',
+                    completedChaptersDisplay: '{completed} bölümden {total} tamamlandı (%{percent})',
+                    deleteConfirmation: 'Bu dersi ve ilerlemesini silmek istediğinizden emin misiniz?',
+                    addCourseError: 'Lütfen geçerli bir ders adı ve bölüm sayısı girin.',
+                    duplicateCourseError: 'Bu ders zaten listenizde mevcut. Lütfen farklı bir isim seçin veya mevcut dersi düzenleyin.',
+                    chapterDetailsTitle: 'Bölüm Detayları',
+                    ofCourse: 'dersinin',
+                    chapterPartsLabel: 'Bölüm Parçaları:',
+                    numPartsLabel: 'Parça Sayısı:',
+                    partPrefix: 'Parça ',
+                    part1: '1', part2: '2', part3: '3', part4: '4',
+                    updatePartsButton: 'Güncelle',
+                    partNotesLabel: 'Mevcut Parça Notları:',
+                    notesPlaceholder: 'Notlarınızı buraya yazın...',
+                    saveNotesButton: 'Notları Kaydet',
+                    notesSwitchTip: 'Seçili bölüm parçasına ait notlar burada görünür. Notları değiştirmek için parça düğmelerine tıklayın.',
+                    tip0: 'Güçlü başlayın! Bir bölüm seçin ve ona odaklanın. İlk adım en önemlisidir. 🚀',
+                    tip25: 'İlerlemeye devam edin! Unutmayın ki her bölüm bilginize katkıda bulunur ve sizi hedefinize yaklaştırır. 💡',
+                    tip50: 'Yolun yarısı! Harika iş! Kısa bir mola verin ve kendinizi yaptığınız için ödüllendirin. ☕',
+                    tip75: 'Bitişe yakın! Neredeyse oradasınız. Bilgileri pekiştirmek için şimdiye kadar öğrendiklerinizi hızlıca gözden geçirin. 📚',
+                    tip100: 'Neredeyse bitti! Son birkaç bölüme odaklanın ve pes etmeyin. Başarı çok yakında! 💪',
+                    tipCompleted: 'Tebrikler! Bu dersi başarıyla tamamladınız! Şimdi son bir gözden geçirme yapma veya yeni bir derse geçme zamanı. 🎉',
+                    deletePartsConfirmation: 'Bu bölümden {count} parça silmek istediğinizden emin misiniz? Bu parçalarla ilişkili tüm notlar ve ilerleme kaybolacaktır.',
+                },
+                fr: {
+                    appName: 'WAMY Défis d\'Étude',
+                    wamyFullTitle: 'Assemblée Mondiale de la Jeunesse Musulmane',
+                    yourStudyChallenges: 'Vos Défis d\'Étude',
+                    welcomeMessage: 'Bienvenue, étudiant universitaire ! Ici, vous pouvez organiser vos cours, les diviser en chapitres et suivre facilement vos progrès. Commencez par ajouter un cours pour organiser votre parcours académique !',
+                    addNewCourse: 'Ajouter un nouveau cours',
+                    courseNameLabel: 'Nom du cours :',
+                    courseNamePlaceholder: 'Exemple : Principes de programmation',
+                    numChaptersLabel: 'Nombre de chapitres :',
+                    academicTermLabel: 'Semestre académique :',
+                    term1: 'Premier Semestre',
+                    term2: 'Deuxième Semestre',
+                    termSummer: 'Semestre d\'Été',
+                    termOther: 'Autre',
+                    targetGradeLabel: 'Note cible :',
+                    startDateLabel: 'Date de début des études (Facultatif) :',
+                    endDateLabel: 'Date de fin des études (Facultatif) :',
+                    addCourseButton: 'Ajouter le cours',
+                    noCoursesYet: 'Aucun semestre ou cours ajouté pour le moment.',
+                    termSectionTitle: 'Semestre académique : ',
+                    overallTermProgress: 'Progression globale du semestre :',
+                    completedFromTotal: '{completed} parties sur {total} terminées',
+                    percentCompleted: '{percent}% terminé',
+                    targetGradeDisplay: 'Note cible : ',
+                    startDateDisplay: 'Date de début : ',
+                    estimatedEndDateDisplay: 'Fin estimée : ',
+                    chapterPrefix: 'Chapitre ',
+                    completedChaptersDisplay: '{completed} parties sur {total} terminées ({percent}%)',
+                    deleteConfirmation: 'Êtes-vous sûr de vouloir supprimer ce cours et sa progression ?',
+                    addCourseError: 'Veuillez entrer un nom de cours et un nombre de chapitres valides.',
+                    duplicateCourseError: 'Ce cours existe déjà dans votre liste. Veuillez choisir un nom différent ou modifier le cours existant.',
+                    chapterDetailsTitle: 'Détails du chapitre',
+                    ofCourse: 'du cours',
+                    chapterPartsLabel: 'Parties du chapitre :',
+                    numPartsLabel: 'Nombre de parties :',
+                    partPrefix: 'Partie ',
+                    part1: '1', part2: '2', part3: '3', part4: '4',
+                    updatePartsButton: 'Mettre à jour',
+                    partNotesLabel: 'Notes de la partie actuelle :',
+                    notesPlaceholder: 'Écrivez vos notes ici...',
+                    saveNotesButton: 'Enregistrer les notes',
+                    notesSwitchTip: 'Les notes de la partie de chapitre sélectionnée apparaissent ici. Cliquez sur les boutons de partie pour changer de notes.',
+                    tip0: 'Commencez fort ! Choisissez un chapitre et concentrez-vous dessus. La première étape est la plus importante. 🚀',
+                    tip25: 'Continuez d\'avancer ! N\'oubliez pas que chaque chapitre ajoute à vos connaissances et vous rapproche de votre objectif. 💡',
+                    tip50: 'À mi-chemin ! Excellent travail ! Faites une courte pause et récompensez-vous pour vos progrès. ☕',
+                    tip75: 'Proche de la fin ! Vous y êtes presque. Faites une révision rapide de ce que vous avez appris jusqu\'à présent pour solidifier l\'information. 📚',
+                    tip100: 'Vous avez presque terminé ! Concentrez-vous sur les derniers chapitres et n\'abandonnez pas. Le succès est à portée de main ! 💪',
+                    tipCompleted: 'Félicitations ! Vous avez terminé ce cours avec succès ! Il est temps de faire une révision finale ou de passer à un nouveau cours. 🎉',
+                    deletePartsConfirmation: 'Êtes-vous sûr de vouloir supprimer {count} partie(s) de ce chapitre ? Vous perdrez toutes les notes ou la progression associées à ces parties.',
+                },
+                bs: {
+                    appName: 'WAMY Studijski izazovi',
+                    wamyFullTitle: 'Svjetska skupština muslimanske omladine',
+                    yourStudyChallenges: 'Vaši Studijski Izazovi',
+                    welcomeMessage: 'Dobrodošao, studentu! Ovdje možete organizovati svoje predmete, podijeliti ih na poglavlja i lako pratiti svoj napredak. Počnite dodavanjem predmeta kako biste organizovali svoje akademsko putovanje!',
+                    addNewCourse: 'Dodaj novi predmet',
+                    courseNameLabel: 'Naziv predmeta:',
+                    courseNamePlaceholder: 'Primjer: Osnove programiranja',
+                    numChaptersLabel: 'Broj poglavlja:',
+                    academicTermLabel: 'Akademski semestar:',
+                    term1: 'Prvi semestar',
+                    term2: 'Drugi semestar',
+                    termSummer: 'Ljetni semestar',
+                    termOther: 'Ostalo',
+                    targetGradeLabel: 'Ciljana ocjena:',
+                    startDateLabel: 'Datum početka studija (Opcionalno):',
+                    endDateLabel: 'Datum završetka studija (Opcionalno):',
+                    addCourseButton: 'Dodaj predmet',
+                    noCoursesYet: 'Još nema dodatih akademskih semestara ili predmeta.',
+                    termSectionTitle: 'Akademski semestar: ',
+                    overallTermProgress: 'Ukupni napredak semestra:',
+                    completedFromTotal: 'Završeno {completed} od {total} dijelova',
+                    percentCompleted: '{percent}% završeno',
+                    targetGradeDisplay: 'Ciljana ocjena: ',
+                    startDateDisplay: 'Datum početka: ',
+                    estimatedEndDateDisplay: 'Procijenjeni završetak: ',
+                    chapterPrefix: 'Poglavlje ',
+                    completedChaptersDisplay: 'Završeno {completed} od {total} dijelova ({percent}%)',
+                    deleteConfirmation: 'Jeste li sigurni da želite obrisati ovaj predmet i njegov napredak?',
+                    addCourseError: 'Molimo unesite ispravan naziv predmeta i broj poglavlja.',
+                    duplicateCourseError: 'Ovaj predmet već postoji na vašoj listi. Molimo odaberite drugo ime ili uredite postojeći predmet.',
+                    chapterDetailsTitle: 'Detalji poglavlja',
+                    ofCourse: 'predmeta',
+                    chapterPartsLabel: 'Dijelovi poglavlja:',
+                    numPartsLabel: 'Broj dijelova:',
+                    partPrefix: 'Dio ',
+                    part1: '1', part2: '2', part3: '3', part4: '4',
+                    updatePartsButton: 'Ažuriraj',
+                    partNotesLabel: 'Bilješke o trenutnom dijelu:',
+                    notesPlaceholder: 'Napišite svoje bilješke ovdje...',
+                    saveNotesButton: 'Sačuvaj bilješke',
+                    notesSwitchTip: 'Bilješke za odabrani dio poglavlja se ovdje pojavljuju. Kliknite na dugmad dijelova da biste prebacivali bilješke.',
+                    tip0: 'Započnite snažno! Odaberite jedno poglavlje и фокусирајте се на њега. Први корак је најважнији. 🚀',
+                    tip25: 'Nastavite s napretkom! Sjetite se da svako poglavlje doprinosi vašem znanju i približava vas cilju. 💡',
+                    tip50: 'На пола пута! Одличан посао! Направите кратку паузу и наградите се за оно што сте постигли. ☕',
+                    tip75: 'Близу циља! Скоро сте стигли. Брзо прегледајте оно што сте до сада научили како бисте учврстили информације. 📚',
+                    tip100: 'Скоро сте завршили! Фокусирајте се на последња поглавља и не одустајте. Успех је на дохват руке! 💪',
+                    tipCompleted: 'Честитамо! Успешно сте завршили овај предмет! Време је за коначни преглед или прелазак на нови предмет. 🎉',
+                    deletePartsConfirmation: 'Jeste li sigurni da želite obrisati {count} dio(ova) iz ovog poglavlja? Izgubit ćete sve bilješke ili napredak povezan sa ovim dijelovima.',
+                },
+                bn: {
+                    appName: 'WAMY স্টাডি চ্যালেঞ্জ',
+                    wamyFullTitle: 'World Assembly of Muslim Youth',
+                    yourStudyChallenges: 'আপনার স্টাডি চ্যালেঞ্জ',
+                    welcomeMessage: 'স্বাগতম, বিশ্ববিদ্যালয় ছাত্র! এখানে আপনি আপনার কোর্সগুলি সাজাতে, সেগুলিকে অধ্যায়ে ভাগ করতে এবং আপনার অগ্রগতি সহজে নিরীক্ষণ করতে পারেন। আপনার একাডেমিক যাত্রা সাজাতে একটি কোর্স যোগ করে শুরু করুন!',
+                    addNewCourse: 'নতুন কোর্স যোগ করুন',
+                    courseNameLabel: 'কোর্সের নাম:',
+                    courseNamePlaceholder: 'উদাহরণ: প্রোগ্রামিংয়ের মৌলিক বিষয়',
+                    numChaptersLabel: 'অধ্যায়ের সংখ্যা:',
+                    academicTermLabel: 'একাডেমিক সেমিস্টার:',
+                    term1: 'প্রথম সেমিস্টার',
+                    term2: 'দ্বিতীয় সেমিস্টার',
+                    termSummer: 'গ্রীষ্মকালীন সেমিস্টার',
+                    termOther: 'অন্যান্য',
+                    targetGradeLabel: 'লক্ষ্য গ্রেড:',
+                    startDateLabel: 'অধ্যয়ন শুরুর তারিখ (ঐচ্ছিক):',
+                    endDateLabel: 'অধ্যয়ন শেষের তারিখ (ঐচ্ছিক):',
+                    addCourseButton: 'কোর্স যোগ করুন',
+                    noCoursesYet: 'এখনও কোনো একাডেমিক সেমিস্টার বা কোর্স যোগ করা হয়নি।',
+                    termSectionTitle: 'একাডেমিক সেমিস্টার: ',
+                    overallTermProgress: 'সামগ্রিক সেমিস্টার অগ্রগতি:',
+                    completedFromTotal: '{total} অংশের মধ্যে {completed} সম্পন্ন হয়েছে',
+                    percentCompleted: '{percent}% সম্পন্ন',
+                    targetGradeDisplay: 'লক্ষ্য গ্রেড: ',
+                    startDateDisplay: 'শুরুর তারিখ: ',
+                    estimatedEndDateDisplay: 'আনুমানিক শেষ: ',
+                    chapterPrefix: 'অধ্যায় ',
+                    completedChaptersDisplay: '{completed} অংশের মধ্যে {total} সম্পন্ন হয়েছে ({percent}%)',
+                    deleteConfirmation: 'আপনি কি নিশ্চিত যে আপনি এই কোর্স এবং এর অগ্রগতি মুছে ফেলতে চান?',
+                    addCourseError: 'অনুগ্রহ করে একটি বৈধ কোর্সের নাম এবং অধ্যায়ের সংখ্যা লিখুন।',
+                    duplicateCourseError: 'এই কোর্সটি আপনার তালিকায় ইতিমধ্যেই বিদ্যমান। অনুগ্রহ করে একটি ভিন্ন নাম নির্বাচন করুন অথবা বিদ্যমান কোর্সটি সম্পাদনা করুন।',
+                    chapterDetailsTitle: 'অধ্যায়ের বিবরণ',
+                    ofCourse: 'কোর্সের',
+                    chapterPartsLabel: 'অধ্যায়ের অংশসমূহ:',
+                    numPartsLabel: 'অংশের সংখ্যা:',
+                    partPrefix: 'অংশ ',
+                    part1: '1', part2: '2', part3: '3', part4: '4',
+                    updatePartsButton: 'হালনাগাদ',
+                    partNotesLabel: 'বর্তমান অংশের নোটসমূহ:',
+                    notesPlaceholder: 'আপনার নোট এখানে লিখুন...',
+                    saveNotesButton: 'নোট সংরক্ষণ করুন',
+                    notesSwitchTip: 'নির্বাচিত অধ্যায়ের অংশের জন্য নোটগুলি এখানে প্রদর্শিত হবে। নোট পরিবর্তন করতে অংশের বোতামগুলিতে ক্লিক করুন।',
+                    tip0: 'দৃঢ়ভাবে শুরু করুন! একটি অধ্যায় নির্বাচন করুন এবং সেটির উপর মনোযোগ দিন। প্রথম ধাপটি সবচেয়ে গুরুত্বপূর্ণ। 🚀',
+                    tip25: 'সামনে এগিয়ে যান! মনে রাখবেন প্রতিটি অধ্যায় আপনার জ্ঞান যোগ করে এবং আপনাকে আপনার লক্ষ্যের কাছাকাছি নিয়ে যায়। 💡',
+                    tip50: 'অর্ধেক পথ পেরিয়েছেন! দারুণ কাজ! একটি ছোট বিরতি নিন এবং আপনার অগ্রগতির জন্য নিজেকে পুরস্কৃত করুন। ☕',
+                    tip75: 'ফিনিশিং লাইনের কাছাকাছি! আপনি প্রায় সেখানে পৌঁছে গেছেন। তথ্যগুলোকে দৃঢ় করতে এ পর্যন্ত যা শিখেছেন তা দ্রুত একবার দেখে নিন। 📚',
+                    tip100: 'আপনার কাজ প্রায় শেষ! শেষ কয়েকটি অধ্যায়ের উপর মনোযোগ দিন এবং হাল ছেড়ে দেবেন না। সাফল্য আপনার হাতের মুঠোয়! 💪',
+                    tipCompleted: 'অভিনন্দন! আপনি সফলভাবে এই কোর্সটি সম্পন্ন করেছেন! এখন চূড়ান্ত পর্যালোচনা করার বা নতুন কোর্সে যাওয়ার সময়। 🎉',
+                    deletePartsConfirmation: 'আপনি কি নিশ্চিত যে আপনি এই অধ্যায় থেকে {count} অংশ মুছে ফেলতে চান? এই অংশগুলির সাথে সম্পর্কিত সমস্ত নোট বা অগ্রগতি হারাবেন।',
+                },
+                ms: {
+                    appName: 'WAMY Cabaran Pengajian',
+                    wamyFullTitle: 'Perhimpunan Belia Muslim Sedunia',
+                    yourStudyChallenges: 'Cabaran Pengajian Anda',
+                    welcomeMessage: 'Selamat datang, pelajar universiti! Di sini anda boleh menyusun kursus anda, membahagikannya kepada bab, dan memantau kemajuan anda dengan mudah. Mulakan dengan menambah kursus untuk mengatur perjalanan akademik anda!',
+                    addNewCourse: 'Tambah Kursus Baru',
+                    courseNameLabel: 'Nama Kursus:',
+                    courseNamePlaceholder: 'Contoh: Asas Pengaturcaraan',
+                    numChaptersLabel: 'Bilangan Bab:',
+                    academicTermLabel: 'Penggal Akademik:',
+                    term1: 'Penggal Pertama',
+                    term2: 'Penggal Kedua',
+                    termSummer: 'Penggal Musim Panas',
+                    termOther: 'Lain-lain',
+                    targetGradeLabel: 'Gred Sasaran:',
+                    startDateLabel: 'Tarikh Mula Belajar (Pilihan):',
+                    endDateLabel: 'Tarikh Tamat Belajar (Pilihan):',
+                    addCourseButton: 'Tambah Kursus',
+                    noCoursesYet: 'Belum ada penggal akademik atau kursus yang ditambah.',
+                    termSectionTitle: 'Penggal Akademik: ',
+                    overallTermProgress: 'Kemajuan Keseluruhan Penggal:',
+                    completedFromTotal: '{completed} daripada {total} bahagian selesai',
+                    percentCompleted: '{percent}% selesai',
+                    targetGradeDisplay: 'Gred Sasaran: ',
+                    startDateDisplay: 'Tarikh Mula: ',
+                    estimatedEndDateDisplay: 'Anggaran Tamat: ',
+                    chapterPrefix: 'Bab ',
+                    completedChaptersDisplay: '{completed} daripada {total} bahagian selesai ({percent}%)',
+                    deleteConfirmation: 'Adakah anda pasti ingin memadam kursus ini dan kemajuannya?',
+                    addCourseError: 'Sila masukkan nama kursus dan bilangan bab yang sah.',
+                    duplicateCourseError: 'Kursus ini sudah wujud dalam senarai anda. Sila pilih nama yang berbeza atau edit kursus yang sedia ada.',
+                    chapterDetailsTitle: 'Butiran Bab',
+                    ofCourse: 'kursus',
+                    chapterPartsLabel: 'Bahagian Bab:',
+                    numPartsLabel: 'Bilangan Bahagian:',
+                    partPrefix: 'Bahagian ',
+                    part1: '1', part2: '2', part3: '3', part4: '4',
+                    updatePartsButton: 'Kemas Kini',
+                    partNotesLabel: 'Nota Bahagian Semasa:',
+                    notesPlaceholder: 'Tulis nota anda di sini...',
+                    saveNotesButton: 'Simpan Nota',
+                    notesSwitchTip: 'Nota untuk bahagian bab yang dipilih akan dipaparkan di sini. Klik butang bahagian untuk menukar nota.',
+                    tip0: 'Mulakan dengan kuat! Pilih satu bab dan fokus padanya. Langkah pertama adalah yang paling penting. 🚀',
+                    tip25: 'Teruskan kemajuan! Ingat bahawa setiap bab menambah pengetahuan anda dan membawa anda lebih dekat kepada matlamat anda. 💡',
+                    tip50: 'Separuh jalan! Kerja bagus! Ambil rehat sebentar dan beri ganjaran kepada diri sendiri atas kemajuan anda. ☕',
+                    tip75: 'Hampir ke garisan penamat! Anda hampir sampai. Lakukan semakan pantas terhadap apa yang telah anda pelajari setakat ini untuk mengukuhkan maklumat. 📚',
+                    tip100: 'Anda hampir selesai! Fokus pada bab-bab terakhir dan jangan berputus asa. Kejayaan berada di hujung jari! 💪',
+                    tipCompleted: 'Tahniah! Anda telah berjaya menyelesaikan kursus ini! Kini tiba masanya untuk semakan akhir atau beralih ke kursus baru. 🎉',
+                    deletePartsConfirmation: 'Adakah anda pasti ingin memadam {count} bahagian dari bab ini? Anda akan kehilangan sebarang nota atau kemajuan yang berkaitan dengan bahagian-bahagian ini.',
+                },
+                th: {
+                    appName: 'WAMY ความท้าทายในการเรียน',
+                    wamyFullTitle: 'สมัชชาเยาวชนมุสลิมโลก',
+                    yourStudyChallenges: 'ความท้าทายในการเรียนของคุณ',
+                    welcomeMessage: 'ยินดีต้อนรับนักศึกษามหาวิทยาลัย! ที่นี่คุณสามารถจัดระเบียบหลักสูตรของคุณ แบ่งออกเป็นบทต่างๆ และติดตามความคืบหน้าได้อย่างง่ายดาย เริ่มต้นด้วยการเพิ่มหลักสูตรเพื่อจัดระเบียบเส้นทางการศึกษาของคุณ!',
+                    addNewCourse: 'เพิ่มหลักสูตรใหม่',
+                    courseNameLabel: 'ชื่อหลักสูตร:',
+                    courseNamePlaceholder: 'ตัวอย่าง: พื้นฐานการเขียนโปรแกรม',
+                    numChaptersLabel: 'จำนวนบท:',
+                    academicTermLabel: 'ภาคการศึกษา:',
+                    term1: 'ภาคเรียนที่ 1',
+                    term2: 'ภาคเรียนที่ 2',
+                    termSummer: 'ภาคฤดูร้อน',
+                    termOther: 'อื่นๆ',
+                    targetGradeLabel: 'เกรดเป้าหมาย:',
+                    startDateLabel: 'วันที่เริ่มเรียน (ไม่บังคับ):',
+                    endDateLabel: 'วันที่สิ้นสุดการเรียน (ไม่บังคับ):',
+                    addCourseButton: 'เพิ่มหลักสูตร',
+                    noCoursesYet: 'ยังไม่มีภาคการศึกษาหรือหลักสูตรที่เพิ่มเข้ามา',
+                    termSectionTitle: 'ภาคการศึกษา: ',
+                    overallTermProgress: 'ความคืบหน้าโดยรวมของภาคการศึกษา:',
+                    completedFromTotal: 'เสร็จสิ้น {completed} จาก {total} ส่วน',
+                    percentCompleted: '{percent}% เสร็จสิ้น',
+                    targetGradeDisplay: 'เกรดเป้าหมาย: ',
+                    startDateDisplay: 'วันที่เริ่ม: ',
+                    estimatedEndDateDisplay: 'สิ้นสุดโดยประมาณ: ',
+                    chapterPrefix: 'บทที่ ',
+                    completedChaptersDisplay: 'เสร็จสิ้น {completed} จาก {total} ส่วน ({percent}%)',
+                    deleteConfirmation: 'คุณแน่ใจหรือไม่ว่าต้องการลบหลักสูตรนี้และความคืบหน้าของมัน?',
+                    addCourseError: 'โปรดป้อนชื่อหลักสูตรและจำนวนบทที่ถูกต้อง',
+                    duplicateCourseError: 'หลักสูตรนี้มีอยู่ในรายการของคุณแล้ว โปรดเลือกชื่ออื่นหรือแก้ไขหลักสูตรที่มีอยู่',
+                    chapterDetailsTitle: 'รายละเอียดบท',
+                    ofCourse: 'ของหลักสูตร',
+                    chapterPartsLabel: 'ส่วนของบท:',
+                    numPartsLabel: 'จำนวนส่วน:',
+                    partPrefix: 'ส่วนที่ ',
+                    part1: '1', part2: '2', part3: '3', part4: '4',
+                    updatePartsButton: 'อัปเดต',
+                    partNotesLabel: 'บันทึกส่วนปัจจุบัน:',
+                    notesPlaceholder: 'เขียนบันทึกของคุณที่นี่...',
+                    saveNotesButton: 'บันทึกบันทึก',
+                    notesSwitchTip: 'บันทึกสำหรับส่วนของบทที่เลือกจะปรากฏที่นี่ คลิกปุ่มส่วนเพื่อเปลี่ยนบันทึก',
+                    tip0: 'เริ่มต้นอย่างแข็งแกร่ง! เลือกหนึ่งบทและมุ่งเน้นที่มัน ขั้นตอนแรกเป็นสิ่งสำคัญที่สุด 🚀',
+                    tip25: 'ก้าวต่อไป! โปรดจำไว้ว่าทุกบทจะเพิ่มพูนความรู้ของคุณและทำให้คุณเข้าใกล้เป้าหมายมากขึ้น 💡',
+                    tip50: 'มาถึงครึ่งทางแล้ว! ทำได้ดีมาก! พักสั้นๆ และให้รางวัลตัวเองสำหรับความคืบหน้าของคุณ ☕',
+                    tip75: 'ใกล้ถึงเส้นชัยแล้ว! คุณเกือบจะถึงแล้ว ทบทวนสิ่งที่คุณได้เรียนรู้มาแล้วอย่างรวดเร็วเพื่อเสริมความรู้ 📚',
+                    tip100: 'คุณเกือบจะทำเสร็จแล้ว! มุ่งเน้นที่บทสุดท้ายและอย่ายอมแพ้ ความสำเร็จอยู่ใกล้แค่เอื้อม! 💪',
+                    tipCompleted: 'ขอแสดงความยินดี! คุณได้ทำหลักสูตรนี้สำเร็จแล้ว! ตอนนี้ถึงเวลาสำหรับการทบทวนขั้นสุดท้ายหรือย้ายไปเรียนหลักสูตรใหม่ 🎉',
+                    deletePartsConfirmation: 'คุณแน่ใจหรือไม่ว่าต้องการลบ {count} ส่วนจากบทนี้? คุณจะสูญเสียบันทึกหรือความคืบหน้าที่เกี่ยวข้องกับส่วนเหล่านี้ทั้งหมด',
+                },
+                sq: {
+                    appName: 'WAMY Sfidat e Studimit',
+                    wamyFullTitle: 'Asambleja Botërore e Rinisë Muslimane',
+                    yourStudyChallenges: 'Sfidat tuaja të Studimit',
+                    welcomeMessage: 'Mirë se vini, student universitar! Këtu mund të organizoni kurset tuaja, t\'i ndani në kapituj dhe të monitoroni me lehtësi progresin tuaj. Filloni duke shtuar një kurs për të organizuar udhëtimin tuaj akademik!',
+                    addNewCourse: 'Shto Kurs të Ri',
+                    courseNameLabel: 'Emri i kursit:',
+                    courseNamePlaceholder: 'Shembull: Bazat e Programimit',
+                    numChaptersLabel: 'Numri i kapitujve:',
+                    academicTermLabel: 'Semestri Akademik:',
+                    term1: 'Semestri i Parë',
+                    term2: 'Semestri i Dytë',
+                    termSummer: 'Semestri Veror',
+                    termOther: 'Tjetër',
+                    targetGradeLabel: 'Nota e synuar:',
+                    startDateLabel: 'Data e fillimit të studimit (Opsionale):',
+                    endDateLabel: 'Data e përfundimit të studimit (Opsionale):',
+                    addCourseButton: 'Shto Kursin',
+                    noCoursesYet: 'Asnjë semestër apo kurs i shtuar ende.',
+                    termSectionTitle: 'Semestri Akademik: ',
+                    overallTermProgress: 'Progresi i Përgjithshëm i Semestrit:',
+                    completedFromTotal: '{completed} nga {total} pjesë të përfunduara',
+                    percentCompleted: '{percent}% i përfunduar',
+                    targetGradeDisplay: 'Nota e synuar: ',
+                    startDateDisplay: 'Data e fillimit: ',
+                    estimatedEndDateDisplay: 'Përfundimi i vlerësuar: ',
+                    chapterPrefix: 'Kapitulli ',
+                    completedChaptersDisplay: '{completed} nga {total} pjesë të përfunduara ({percent}%)',
+                    deleteConfirmation: 'Jeni të sigurt që dëshironi të fshini këtë kurs dhe progresin e tij?',
+                    addCourseError: 'Ju lutemi shkruani një emër kursi dhe numër kapitujsh të vlefshëm.',
+                    duplicateCourseError: 'Ky kurs tashmë ekziston në listën tuaj. Ju lutemi zgjidhni një emër tjetër ose modifikoni kursin ekzistues.',
+                    chapterDetailsTitle: 'Detajet e Kapitullit',
+                    ofCourse: 'të kursit',
+                    chapterPartsLabel: 'Pjesët e Kapitullit:',
+                    numPartsLabel: 'Numri i Pjesëve:',
+                    partPrefix: 'Pjesa ',
+                    part1: '1', part2: '2', part3: '3', part4: '4',
+                    updatePartsButton: 'Përditëso',
+                    partNotesLabel: 'Shënimet e Pjesës Aktuale:',
+                    notesPlaceholder: 'Shkruani shënimet tuaja këtu...',
+                    saveNotesButton: 'Ruaj Shënimet',
+                    notesSwitchTip: 'Shënimet për pjesën e kapitullit të zgjedhur shfaqen këtu. Klikoni mbi butonat e pjesëve për të ndërruar shënimet.',
+                    tip0: 'Filloni fuqishëm! Zgjidhni një kapitull dhe fokusohuni në të. Hapi i parë është më i rëndësishmi. 🚀',
+                    tip25: 'Vazhdoni të ecni përpara! Mbani mend se çdo kapitull shton njohuritë tuaja dhe ju afron me qëllimin tuaj. 💡',
+                    tip50: 'Në gjysmë të rrugës! Punë e shkëlqyer! Bëni një pushim të shkurtër dhe shpërblejeni veten për progresin tuaj. ☕',
+                    tip75: 'Afër vijës së finishit! Jeni pothuajse aty. Bëni një rishikim të shpejtë të asaj që keni mësuar deri tani për të konsoliduar informacionin. 📚',
+                    tip100: 'Jeni pothuajse në fund! Fokusohuni në kapitujt e fundit dhe mos hiqni dorë. Suksesi është afër! 💪',
+                    tipCompleted: 'Urime! Keni përfunduar me sukses këtë kurs! Tani është koha për një rishikim përfundimtar ose për të kaluar në një kurs të ri. 🎉',
+                    deletePartsConfirmation: 'Jeni të sigurt që dëshironi të fshini {count} pjesë nga ky kapitull? Do të humbisni çdo shënim ose progres të lidhur me këto pjesë.',
+                },
+                ky: {
+                    appName: 'WAMY Окуу маселелери',
+                    wamyFullTitle: 'Дүйнөлүк Ислам Жаштарынын Ассамблеясы',
+                    yourStudyChallenges: 'Сиздин окуу маселелериңиз',
+                    welcomeMessage: 'Кош келдиң, университеттин студенти! Бул жерде сиз өзүңүздүн сабактарыңызды уюштуруп, аларды бөлүмдөргө бөлүп, прогрессиңизди оңой байкай аласыз. Академиялык саякатыңызды уюштуруу үчүн сабак кошуудан баштаңыз!',
+                    addNewCourse: 'Жаңы сабак кошуу',
+                    courseNameLabel: 'Сабактын аты:',
+                    courseNamePlaceholder: 'Мисалы: Программалоонун негиздери',
+                    numChaptersLabel: 'Бөлүмдөрдүн саны:',
+                    academicTermLabel: 'Академиялык мөөнөт:',
+                    term1: 'Биринчи мөөнөт',
+                    term2: 'Экинчи мөөнөт',
+                    termSummer: 'Жайкы мөөнөт',
+                    termOther: 'Башка',
+                    targetGradeLabel: 'Максаттуу баа:',
+                    startDateLabel: 'Окуу башталган күнү (Милдеттүү эмес):',
+                    endDateLabel: 'Окуу аяктаган күнү (Милдеттүү эмес):',
+                    addCourseButton: 'Сабак кошуу',
+                    noCoursesYet: 'Азырынча академиялык мөөнөттөр же сабактар кошулган жок.',
+                    termSectionTitle: 'Академиялык мөөнөт: ',
+                    overallTermProgress: 'Жалпы мөөнөттүн прогресси:',
+                    completedFromTotal: '{total} бөлүктүн {completed} аяктады',
+                    percentCompleted: '{percent}% аяктады',
+                    targetGradeDisplay: 'Максаттуу баа: ',
+                    startDateDisplay: 'Башталган күнү: ',
+                    estimatedEndDateDisplay: 'Болжолдуу аяктоо: ',
+                    chapterPrefix: 'Бөлүм ',
+                    completedChaptersDisplay: 'Аяктады {completed} {total} бөлүк ({percent}%)',
+                    deleteConfirmation: 'Бул сабакты жана анын прогрессин өчүрүүнү каалайсызбы?',
+                    addCourseError: 'Сураныч, туура сабактын атын жана бөлүмдөрдүн санын киргизиңиз.',
+                    duplicateCourseError: 'Бул сабак сиздин тизмеңизде бар. Сураныч, башка ат тандаңыз же учурдагы сабакты түзөтүңүз.',
+                    chapterDetailsTitle: 'Бөлүмдүн чоо-жайы',
+                    ofCourse: 'сабагынын',
+                    chapterPartsLabel: 'Бөлүмдүн бөлүктөрү:',
+                    numPartsLabel: 'Бөлүктөрдүн саны:',
+                    partPrefix: 'Бөлүк ',
+                    part1: '1', part2: '2', part3: '3', part4: '4',
+                    updatePartsButton: 'Жаңылоо',
+                    partNotesLabel: 'Учурдагы бөлүктүн эскертмелери:',
+                    notesPlaceholder: 'Эскертмелериңизди бул жерге жазыңыз...',
+                    saveNotesButton: 'Эскертмелерди сактоо',
+                    notesSwitchTip: 'Тандалган бөлүмдүн эскертмелери бул жерде көрсөтүлөт. Эскертмелерди алмаштыруу үчүн бөлүктөрдүн баскычтарын басыңыз.',
+                    tip0: 'Күчтүү баштаңыз! Бир бөлүмдү тандап, ага көңүл буруңуз. Биринчи кадам эң маанилүүсү. 🚀',
+                    tip25: 'Алдыга умтула бериңиз! Ар бир бөлүм сиздин билимиңизди арттырып, максатыңызга жакындатаарын унутпаңыз. 💡',
+                    tip50: 'Жарым жолго келдиңиз! Жакшы иш! Кыска тыныгуу жасап, өзүңүздү жетишкендигиңиз үчүн сыйлаңыз. ☕',
+                    tip75: 'Марага жакын! Сиз дээрли жеттиңиз. Маалыматты бекемдөө үчүн азыркыга чейин үйрөнгөндөрүңүздү тез карап чыгыңыз. 📚',
+                    tip100: 'Сиз дээрли бүттүңүз! Акыркы бөлүмдөргө көңүл буруп, багынбаңыз. Ийгилик жакында! 💪',
+                    tipCompleted: 'Куттуктайбыз! Сиз бул сабакты ийгиликтүү аяктадыңыз! Эми акыркы кароо же жаңы сабакка өтүү убактысы келди. 🎉',
+                    deletePartsConfirmation: 'Бул бөлүмдөн {count} бөлүктү өчүрүүнү каалайсызбы? Бул бөлүктөргө байланыштуу бардык эскертмелер же прогресс жоголот.',
+                },
+                sw: {
+                    appName: 'WAMY Changamoto za Masomo',
+                    wamyFullTitle: 'Baraza la Vijana Waislamu Duniani',
+                    yourStudyChallenges: 'Changamoto Zako za Masomo',
+                    welcomeMessage: 'Karibu, mwanafunzi wa chuo kikuu! Hapa unaweza kupanga kozi zako, kuzigawanya katika sura, na kufuatilia maendeleo yako kwa urahisi. Anza kwa kuongeza kozi ili kupanga safari yako ya kitaaluma!',
+                    addNewCourse: 'Ongeza Kozi Mpya',
+                    courseNameLabel: 'Jina la Kozi:',
+                    courseNamePlaceholder: 'Mfano: Misingi ya Kuprogramu',
+                    numChaptersLabel: 'Idadi ya Sura:',
+                    academicTermLabel: 'Muhula wa Masomo:',
+                    term1: 'Muhula wa Kwanza',
+                    term2: 'Muhula wa Pili',
+                    termSummer: 'Muhula wa Majira ya joto',
+                    termOther: 'Nyingine',
+                    targetGradeLabel: 'Daraja Linalolengwa:',
+                    startDateLabel: 'Tarehe ya Kuanza Masomo (Hiari):',
+                    endDateLabel: 'Tarehe ya Kumaliza Masomo (Hiari):',
+                    addCourseButton: 'Ongeza Kozi',
+                    noCoursesYet: 'Bado hakuna mihula ya masomo au kozi zilizoongezwa.',
+                    termSectionTitle: 'Muhula wa Masomo: ',
+                    overallTermProgress: 'Maendeleo ya Jumla ya Muhula:',
+                    completedFromTotal: '{completed} kati ya {total} sehemu zimekamilika',
+                    percentCompleted: '{percent}% zimekamilika',
+                    targetGradeDisplay: 'Daraja Linalolengwa: ',
+                    startDateDisplay: 'Tarehe ya Kuanza: ',
+                    estimatedEndDateDisplay: 'Inaisha Takriban: ',
+                    chapterPrefix: 'Sura ya ',
+                    completedChaptersDisplay: 'Umekamilisha {completed} kati ya {total} sehemu ({percent}%)',
+                    deleteConfirmation: 'Una uhakika unataka kufuta kozi hii na maendeleo yake?',
+                    addCourseError: 'Tafadhali ingiza jina la kozi na idadi ya sura sahihi.',
+                    duplicateCourseError: 'Kozi hii tayari ipo kwenye orodha yako. Tafadhali chagua jina tofauti au hariri kozi iliyopo.',
+                    chapterDetailsTitle: 'Maelezo ya Sura',
+                    ofCourse: 'ya kozi',
+                    chapterPartsLabel: 'Sehemu za Sura:',
+                    numPartsLabel: 'Idadi ya Sehemu:',
+                    partPrefix: 'Sehemu ya ',
+                    part1: '1', part2: '2', part3: '3', part4: '4',
+                    updatePartsButton: 'Sasisha',
+                    partNotesLabel: 'Vidokezo vya Sehemu ya Sasa:',
+                    notesPlaceholder: 'Andika vidokezo vyako hapa...',
+                    saveNotesButton: 'Hifadhi Vidokezo',
+                    notesSwitchTip: 'Vidokezo vya sehemu ya sura iliyochaguliwa huonekana hapa. Bonyeza vitufe vya sehemu ili kubadilisha vidokezo.',
+                    tip0: 'Anza kwa nguvu! Chagua sura moja na uizingatie. Hatua ya kwanza ni muhimu zaidi. 🚀',
+                    tip25: 'Endelea kusonga mbele! Kumbuka kuwa kila sura inaongeza maarifa yako na inakusogeza karibu na lengo lako. 💡',
+                    tip50: 'Nusu ya safari! Kazi nzuri! Chukua mapumziko mafupi na ujizawadie kwa maendeleo yako. ☕',
+                    tip75: 'Karibu na mstari wa kumaliza! Unakaribia kufika. Fanya ukaguzi wa haraka wa kile ulichojifunza hadi sasa ili kuimarisha habari. 📚',
+                    tip100: 'Unakaribia kumaliza! Zingatia sura za mwisho na usikate tamaa. Mafanikio yanakungoja! 💪',
+                    tipCompleted: 'Hongera! Umekamilisha kozi hii kwa mafanikio! Sasa ni wakati wa ukaguzi wa mwisho au kuendelea na kozi mpya. 🎉',
+                    deletePartsConfirmation: 'Una uhakika unataka kufuta sehemu {count} kutoka kwa sura hii? Utapoteza vidokezo au maendeleo yoyote yanayohusiana na sehemu hizi.',
+                },
+            };
+            
+            // Function to set translations
+            function setLanguage(lang) {
+                const elements = document.querySelectorAll('[data-lang-key]');
+                elements.forEach(element => {
+                    const key = element.getAttribute('data-lang-key');
+                    const translation = translations[lang][key];
+                    if (translation) {
+                        if (element.tagName === 'INPUT' && element.hasAttribute('placeholder')) {
+                            element.setAttribute('placeholder', translation);
+                        } else if (element.tagName === 'OPTION') {
+                            element.textContent = translation;
+                        } else {
+                            element.textContent = translation;
+                        }
+                    }
+                });
+                
+                // Special handling for dynamic text
+                const welcomeMessage = translations[lang]['welcomeMessage'];
+                document.querySelector('#study-challenges p').textContent = welcomeMessage;
+        
+                // Update language-dependent font
+                const body = document.body;
+                body.style.fontFamily = ''; // Reset font
+                body.dir = 'rtl';
+                if (lang === 'en' || lang === 'tr' || lang === 'ms' || lang === 'sq' || lang === 'ky' || lang === 'sw' || lang === 'fr' || lang === 'bs') {
+                    body.style.fontFamily = 'Inter, sans-serif'; // Assuming Inter is the default for LTR
+                    body.dir = 'ltr';
+                } else if (lang === 'bn') {
+                    body.style.fontFamily = 'Noto Sans Bengali, sans-serif';
+                } else if (lang === 'th') {
+                    body.style.fontFamily = 'Noto Sans Thai, sans-serif';
+                } else {
+                    body.style.fontFamily = 'Cairo, sans-serif';
+                }
+        
+                // Show/hide language-specific titles
+                const arTitle = document.querySelector('.ar');
+                const enTitle = document.querySelector('.en');
+                if (arTitle && enTitle) {
+                    if (lang === 'en') {
+                        arTitle.classList.add('hidden');
+                        enTitle.classList.remove('hidden');
+                    } else {
+                        arTitle.classList.remove('hidden');
+                        enTitle.classList.add('hidden');
+                    }
+                }
+            }
+        
+            // Initial language setting
+            const initialLang = localStorage.getItem('appLang') || 'ar';
+            langSelect.value = initialLang;
+            setLanguage(initialLang);
+        
+            langSelect.addEventListener('change', (event) => {
+                const newLang = event.target.value;
+                localStorage.setItem('appLang', newLang);
+                setLanguage(newLang);
+                renderAcademicTerms();
+            });
+        
+            // Theme toggle functionality
+            const storedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            if (storedTheme === 'dark') {
+                document.documentElement.classList.add('dark-mode');
+                moonIcon.classList.add('hidden');
+                sunIcon.classList.remove('hidden');
+            } else {
+                document.documentElement.classList.remove('dark-mode');
+                moonIcon.classList.remove('hidden');
+                sunIcon.classList.add('hidden');
+            }
+        
+            themeToggleBtn.addEventListener('click', () => {
+                if (document.documentElement.classList.contains('dark-mode')) {
+                    document.documentElement.classList.remove('dark-mode');
+                    moonIcon.classList.remove('hidden');
+                    sunIcon.classList.add('hidden');
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    document.documentElement.classList.add('dark-mode');
+                    moonIcon.classList.add('hidden');
+                    sunIcon.classList.remove('hidden');
+                    localStorage.setItem('theme', 'dark');
+                }
+            });
+        
+            // Function to generate a unique ID
+            function generateId() {
+                return '_' + Math.random().toString(36).substr(2, 9);
+            }
+        
+            // Load data from local storage
+            let academicTerms = JSON.parse(localStorage.getItem('academicTerms')) || {};
+            
+            // Render the academic terms and courses
+            function renderAcademicTerms() {
+                academicTermsDisplay.innerHTML = '';
+                const hasCourses = Object.values(academicTerms).some(term => term.courses.length > 0);
+                noAcademicTermsMessage.style.display = hasCourses ? 'none' : 'block';
+        
+                for (const term in academicTerms) {
+                    if (academicTerms[term].courses.length > 0) {
+                        const termSection = document.createElement('div');
+                        termSection.className = `term-section bg-white p-6 rounded-lg shadow-xl mb-8`;
+                        
+                        const termHeader = document.createElement('div');
+                        termHeader.className = `flex flex-col sm:flex-row justify-between items-center mb-4 pb-4 border-b border-gray-200`;
+        
+                        const termTitle = document.createElement('h3');
+                        termTitle.className = `text-2xl font-bold text-[#4A5568]`;
+                        const termTitleText = translations[langSelect.value]['termSectionTitle'] + ` ${term}`;
+                        termTitle.textContent = termTitleText;
+        
+                        const overallProgress = calculateTermProgress(academicTerms[term].courses);
+                        const progressContainer = document.createElement('div');
+                        progressContainer.className = `mt-4 sm:mt-0 text-center-desktop sm:text-right`;
+                        
+                        const progressTitle = document.createElement('p');
+                        progressTitle.className = `text-sm text-gray-600 font-bold mb-1`;
+                        progressTitle.textContent = translations[langSelect.value]['overallTermProgress'];
+        
+                        const progressBarContainer = document.createElement('div');
+                        progressBarContainer.className = `w-full bg-gray-200 rounded-full h-2.5`;
+                        
+                        const progressBar = document.createElement('div');
+                        progressBar.className = `bg-[#7B9E89] h-2.5 rounded-full transition-all duration-500 ease-in-out`;
+                        progressBar.style.width = `${overallProgress.percentage}%`;
+        
+                        const progressText = document.createElement('p');
+                        progressText.className = `text-xs text-gray-500 mt-2`;
+                        const progressTextContent = translations[langSelect.value]['completedFromTotal']
+                            .replace('{completed}', overallProgress.completed)
+                            .replace('{total}', overallProgress.total);
+                        
+                        const percentText = translations[langSelect.value]['percentCompleted']
+                            .replace('{percent}', overallProgress.percentage);
+        
+                        progressText.textContent = `${progressTextContent} (${percentText})`;
+        
+                        progressBarContainer.appendChild(progressBar);
+                        progressContainer.appendChild(progressTitle);
+                        progressContainer.appendChild(progressBarContainer);
+                        progressContainer.appendChild(progressText);
+                        
+                        termHeader.appendChild(termTitle);
+                        termHeader.appendChild(progressContainer);
+                        termSection.appendChild(termHeader);
+        
+                        const coursesContainer = document.createElement('div');
+                        coursesContainer.className = `grid grid-cols-1 md:grid-cols-2 gap-6`;
+        
+                        academicTerms[term].courses.forEach(course => {
+                            const courseCard = document.createElement('div');
+                            courseCard.className = `bg-[#FDFBF7] p-6 rounded-lg shadow-inner border border-gray-200 flex flex-col justify-between`;
+                            
+                            const courseHeader = document.createElement('div');
+                            courseHeader.className = `flex justify-between items-start mb-4`;
+                            const courseDetails = document.createElement('div');
+        
+                            const courseName = document.createElement('h4');
+                            courseName.className = `text-xl font-bold text-[#4A5568]`;
+                            courseName.textContent = course.name;
+        
+                            const targetGrade = document.createElement('p');
+                            targetGrade.className = `text-sm text-gray-600 mt-1`;
+                            targetGrade.textContent = translations[langSelect.value]['targetGradeDisplay'] + course.targetGrade;
+        
+                            const startDateDisplay = document.createElement('p');
+                            startDateDisplay.className = `text-xs text-gray-500 mt-1`;
+                            startDateDisplay.textContent = course.startDate ? translations[langSelect.value]['startDateDisplay'] + course.startDate : '';
+        
+                            const endDateDisplay = document.createElement('p');
+                            endDateDisplay.className = `text-xs text-gray-500`;
+                            endDateDisplay.textContent = course.endDate ? translations[langSelect.value]['estimatedEndDateDisplay'] + course.endDate : '';
+        
+                            courseDetails.appendChild(courseName);
+                            courseDetails.appendChild(targetGrade);
+                            if (course.startDate) courseDetails.appendChild(startDateDisplay);
+                            if (course.endDate) courseDetails.appendChild(endDateDisplay);
+        
+                            const deleteButton = document.createElement('button');
+                            deleteButton.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-500 hover:text-red-700 transition-colors duration-300" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm6 0a1 1 0 11-2 0v6a1 1 0 112 0V8z" clip-rule="evenodd" />
+                            </svg>`;
+                            deleteButton.onclick = () => deleteCourse(course.id);
+        
+                            courseHeader.appendChild(courseDetails);
+                            courseHeader.appendChild(deleteButton);
+        
+                            const chaptersContainer = document.createElement('div');
+                            chaptersContainer.className = `grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 mt-4`;
+        
+                            course.chapters.forEach((chapter, index) => {
+                                const chapterButton = document.createElement('button');
+                                const partsCompleted = chapter.parts.filter(p => p.completed).length;
+                                const isCompleted = partsCompleted === chapter.parts.length;
+        
+                                chapterButton.className = `chapter-button rounded-full py-2 px-4 font-bold text-sm shadow-md transition-all duration-300 transform hover:scale-105 ${isCompleted ? 'completed' : ''}`;
+                                chapterButton.textContent = `${translations[langSelect.value]['chapterPrefix']} ${index + 1}`;
+                                chapterButton.onclick = () => openChapterDetailModal(course.id, index);
+                                chaptersContainer.appendChild(chapterButton);
+                            });
+        
+                            const courseFooter = document.createElement('div');
+                            courseFooter.className = `mt-4`;
+                            const courseProgress = calculateCourseProgress(course);
+        
+                            const progressText = document.createElement('p');
+                            progressText.className = `text-sm text-gray-600 font-bold mb-2`;
+                            
+                            const completedChaptersText = translations[langSelect.value]['completedChaptersDisplay']
+                                .replace('{completed}', courseProgress.completedParts)
+                                .replace('{total}', courseProgress.totalParts)
+                                .replace('{percent}', courseProgress.percentage);
+        
+                            progressText.textContent = completedChaptersText;
+        
+                            const courseProgressBarContainer = document.createElement('div');
+                            courseProgressBarContainer.className = `w-full bg-gray-200 rounded-full h-2.5`;
+                            const courseProgressBar = document.createElement('div');
+                            courseProgressBar.className = `bg-[#7B9E89] h-2.5 rounded-full transition-all duration-500 ease-in-out`;
+                            courseProgressBar.style.width = `${courseProgress.percentage}%`;
+                            
+                            const tipText = getProgressTip(courseProgress.percentage);
+                            const tipElement = document.createElement('p');
+                            tipElement.className = `text-xs text-gray-500 italic mt-2`;
+                            tipElement.textContent = tipText;
+        
+                            courseProgressBarContainer.appendChild(courseProgressBar);
+        
+                            courseFooter.appendChild(progressText);
+                            courseFooter.appendChild(courseProgressBarContainer);
+                            courseFooter.appendChild(tipElement);
+        
+                            courseCard.appendChild(courseHeader);
+                            courseCard.appendChild(chaptersContainer);
+                            courseCard.appendChild(courseFooter);
+                            coursesContainer.appendChild(courseCard);
+                        });
+                        
+                        termSection.appendChild(coursesContainer);
+                        academicTermsDisplay.appendChild(termSection);
+                    }
+                }
+            }
+        
+            function calculateCourseProgress(course) {
+                let totalParts = 0;
+                let completedParts = 0;
+        
+                course.chapters.forEach(chapter => {
+                    totalParts += chapter.parts.length;
+                    completedParts += chapter.parts.filter(p => p.completed).length;
+                });
+        
+                const percentage = totalParts > 0 ? Math.round((completedParts / totalParts) * 100) : 0;
+                return { completedParts, totalParts, percentage };
+            }
+        
+            function calculateTermProgress(courses) {
+                let totalParts = 0;
+                let completedParts = 0;
+        
+                courses.forEach(course => {
+                    const progress = calculateCourseProgress(course);
+                    totalParts += progress.totalParts;
+                    completedParts += progress.completedParts;
+                });
+        
+                const percentage = totalParts > 0 ? Math.round((completedParts / totalParts) * 100) : 0;
+                return { completed: completedParts, total: totalParts, percentage };
+            }
+        
+            function getProgressTip(percentage) {
+                const lang = langSelect.value;
+                if (percentage === 0) return translations[lang]['tip0'];
+                if (percentage > 0 && percentage <= 25) return translations[lang]['tip25'];
+                if (percentage > 25 && percentage <= 50) return translations[lang]['tip50'];
+                if (percentage > 50 && percentage <= 75) return translations[lang]['tip75'];
+                if (percentage > 75 && percentage < 100) return translations[lang]['tip100'];
+                if (percentage === 100) return translations[lang]['tipCompleted'];
+                return '';
+            }
+        
+            function saveAcademicTerms() {
+                localStorage.setItem('academicTerms', JSON.stringify(academicTerms));
+            }
+        
+            addCourseForm.addEventListener('submit', function (event) {
+                event.preventDefault();
+        
+                const courseName = courseNameInput.value.trim();
+                const numChapters = parseInt(numChaptersInput.value);
+                const academicTerm = academicTermInput.value;
+                const targetGrade = targetGradeInput.value;
+                const startDate = startDateInput.value;
+                const endDate = endDateInput.value;
+        
+                if (!courseName || isNaN(numChapters) || numChapters < 1) {
+                    alert(translations[langSelect.value]['addCourseError']);
+                    return;
+                }
+        
+                // Check for duplicate course name
+                const isDuplicate = Object.values(academicTerms).some(term => 
+                    term.courses.some(course => course.name.toLowerCase() === courseName.toLowerCase())
+                );
+        
+                if (isDuplicate) {
+                    alert(translations[langSelect.value]['duplicateCourseError']);
+                    return;
+                }
+        
+                const chapters = Array.from({ length: numChapters }, (_, i) => ({
+                    id: generateId(),
+                    parts: [{ completed: false, notes: '' }],
+                }));
+        
+                const newCourse = {
+                    id: generateId(),
+                    name: courseName,
+                    chapters,
+                    targetGrade,
+                    startDate,
+                    endDate,
+                };
+        
+                if (!academicTerms[academicTerm]) {
+                    academicTerms[academicTerm] = { courses: [] };
+                }
+        
+                academicTerms[academicTerm].courses.push(newCourse);
+                saveAcademicTerms();
+                renderAcademicTerms();
+        
+                addCourseForm.reset();
+            });
+        
+            function deleteCourse(courseId) {
+                if (confirm(translations[langSelect.value]['deleteConfirmation'])) {
+                    for (const term in academicTerms) {
+                        academicTerms[term].courses = academicTerms[term].courses.filter(course => course.id !== courseId);
+                    }
+                    saveAcademicTerms();
+                    renderAcademicTerms();
+                }
+            }
+        
+            function openChapterDetailModal(courseId, chapterIndex) {
+                currentCourseId = courseId;
+                currentChapterIndex = chapterIndex;
+                currentPartIndex = 0;
+                
+                const course = findCourseById(courseId);
+                const chapter = course.chapters[chapterIndex];
+        
+                detailModalCourseName.textContent = course.name;
+                detailModalChapterNumber.textContent = `${chapterIndex + 1}`;
+                
+                numPartsSelect.value = chapter.parts.length;
+        
+                renderChapterParts(chapter.parts);
+                showPartNotes(0, chapter.parts);
+                
+                chapterDetailModal.style.display = 'flex';
+            }
+        
+            function findCourseById(courseId) {
+                for (const term in academicTerms) {
+                    const course = academicTerms[term].courses.find(c => c.id === courseId);
+                    if (course) return course;
+                }
+                return null;
+            }
+        
+            function renderChapterParts(parts) {
+                chapterPartsContainer.innerHTML = '';
+                parts.forEach((part, index) => {
+                    const partButton = document.createElement('button');
+                    partButton.className = `part-button rounded-md py-2 text-sm shadow-sm transition-colors duration-300 ${part.completed ? 'completed' : ''} ${index === currentPartIndex ? 'ring-2 ring-offset-2 ring-[#7B9E89]' : ''}`;
+                    partButton.textContent = `${translations[langSelect.value]['partPrefix']} ${index + 1}`;
+                    partButton.onclick = () => {
+                        currentPartIndex = index;
+                        showPartNotes(index, parts);
+                        renderChapterParts(parts);
+                    };
+                    
+                    const toggleCompletedBtn = document.createElement('button');
+                    toggleCompletedBtn.className = `absolute -top-2 -right-2 w-6 h-6 rounded-full bg-[#7B9E89] text-white flex items-center justify-center text-xs font-bold transition-all duration-300 transform hover:scale-110`;
+                    toggleCompletedBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${part.completed ? 'M5 13l4 4L19 7' : 'M12 4v16m8-8H4'}" />
+                    </svg>`;
+                    toggleCompletedBtn.onclick = (e) => {
+                        e.stopPropagation();
+                        part.completed = !part.completed;
+                        saveAcademicTerms();
+                        renderAcademicTerms();
+                        renderChapterParts(parts);
+                    };
+        
+                    const wrapper = document.createElement('div');
+                    wrapper.className = `relative`;
+                    wrapper.appendChild(partButton);
+                    wrapper.appendChild(toggleCompletedBtn);
+                    
+                    chapterPartsContainer.appendChild(wrapper);
+                });
+            }
+        
+            function showPartNotes(partIndex, parts) {
+                partNotesTextarea.value = parts[partIndex].notes;
+                partNotesTextarea.placeholder = translations[langSelect.value]['notesPlaceholder'];
+            }
+        
+            savePartNotesButton.addEventListener('click', () => {
+                const course = findCourseById(currentCourseId);
+                const chapter = course.chapters[currentChapterIndex];
+                chapter.parts[currentPartIndex].notes = partNotesTextarea.value;
+                saveAcademicTerms();
+                renderAcademicTerms();
+            });
+        
+            updatePartsButton.addEventListener('click', () => {
+                const course = findCourseById(currentCourseId);
+                const chapter = course.chapters[currentChapterIndex];
+                const newNumParts = parseInt(numPartsSelect.value);
+                const currentNumParts = chapter.parts.length;
+        
+                if (newNumParts < currentNumParts) {
+                    if (!confirm(translations[langSelect.value]['deletePartsConfirmation'].replace('{count}', currentNumParts - newNumParts))) {
+                        return;
+                    }
+                    chapter.parts = chapter.parts.slice(0, newNumParts);
+                } else if (newNumParts > currentNumParts) {
+                    const partsToAdd = newNumParts - currentNumParts;
+                    for (let i = 0; i < partsToAdd; i++) {
+                        chapter.parts.push({ completed: false, notes: '' });
+                    }
+                }
+        
+                saveAcademicTerms();
+                renderAcademicTerms();
+                renderChapterParts(chapter.parts);
+                currentPartIndex = Math.min(currentPartIndex, newNumParts - 1);
+                showPartNotes(currentPartIndex, chapter.parts);
+            });
+        
+            closeChapterDetailModalBtn.onclick = function() {
+                chapterDetailModal.style.display = 'none';
+            };
+        
+            window.onclick = function(event) {
+                if (event.target === chapterDetailModal) {
+                    chapterDetailModal.style.display = 'none';
+                }
+            };
+        
+            // Initial render
+            renderAcademicTerms();
+        });
+    </script>
+</body>
+</html>
